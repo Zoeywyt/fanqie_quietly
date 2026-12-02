@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "番茄静读 · 网页悬浮阅读",
+  "version": "0.1.0",
+  "description": "把已打开的番茄小说章节显示为网页上的透明文字悬浮层。",
+  "permissions": ["activeTab", "scripting", "tabs", "storage"],
+  "host_permissions": ["https://fanqienovel.com/*", "https://www.fanqienovel.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "显示 / 隐藏静读悬浮层" },
+  "commands": {
+    "toggle": { "suggested_key": { "default": "Ctrl+Shift+8" }, "description": "显示 / 隐藏悬浮阅读" },
+    "refresh": { "suggested_key": { "default": "Ctrl+Shift+9" }, "description": "从番茄页面更新章节" }
+  },
+  "content_scripts": [{
+    "matches": ["https://fanqienovel.com/*", "https://www.fanqienovel.com/*"],
+    "js": ["extract.js", "reader.js"],
+    "run_at": "document_idle"
+  }]
+}
