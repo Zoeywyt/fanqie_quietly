@@ -1,0 +1,19 @@
+<Window x:Class="FanqieQuietly.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="番茄静读 · 登录与阅读" Width="950" Height="750" MinWidth="500" MinHeight="350"
+        Background="#FFF8F8F8" Closing="OnClosing" Loaded="OnLoaded" SourceInitialized="OnSourceInitialized">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Padding="12" Background="#FF24313D">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="番茄首页" Click="OnHome" Padding="12,6" Margin="0,0,8,0" />
+                <Button Content="更新章节并悬浮" Click="OnRefresh" Padding="12,6" Margin="0,0,8,0" />
+                <Button Content="隐藏源窗口" Click="OnHide" Padding="12,6" Margin="0,0,12,0" />
+                <TextBlock x:Name="Status" Text="正在打开番茄小说…" Foreground="White"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </Border>
+        <wv2:WebView2 x:Name="Reader" />
+    </DockPanel>
+</Window>
