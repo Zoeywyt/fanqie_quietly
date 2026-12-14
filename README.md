@@ -2,11 +2,19 @@
 
 这个仓库包含两种独立入口：`desktop/` 中的轻量 Windows 程序源码，以及根目录中的 Edge / Chrome 浏览器扩展。两者都使用番茄小说官方阅读页，无需提供账号密码。现有扩展保持可用。
 
+## 下载 Windows 安装包与源码
+
+1. 打开 [Windows 安装包构建页面](https://github.com/Zoeywyt/fanqie_quietly/actions/workflows/build-windows.yml)，选择最新一次成功的运行。
+2. 在该运行页面的 Artifacts 区下载 `FanqieQuietly-Windows-x64-and-source`，解压后运行 `FanqieQuietly-Setup-win-x64.exe`。包内还附有 `FanqieQuietly-Source.zip`。
+3. 如只想获取最新源码，可直接下载 [main 分支源码 ZIP](https://github.com/Zoeywyt/fanqie_quietly/archive/refs/heads/main.zip)。
+
+安装包面向 Windows 10/11 x64，内含 .NET 8 运行时；使用前请确认系统已安装 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。安装后从开始菜单或桌面快捷方式启动。可在“已安装的应用”中卸载。
+
 ## Windows 程序（源码）
 
 使用 WPF + WebView2：正常窗口负责在官方网页登录、选书和翻章；透明置顶窗口只显示当前章节文字。程序保留系统托盘图标，关闭阅读窗口会隐藏到托盘。
 
-在 Windows 10/11 上安装 [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)，确保系统中有 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)，然后运行：
+如需从源码运行，在 Windows 10/11 上安装 [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)，确保系统中有 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)，然后运行：
 
 ```powershell
 git clone https://github.com/Zoeywyt/fanqie_quietly.git
@@ -25,7 +33,7 @@ dotnet run
 | `Ctrl+Alt+X` | 悬浮层鼠标穿透开关 |
 | `Ctrl+Alt+↑` / `Ctrl+Alt+↓` | 在悬浮层内滚动 |
 
-悬浮层可拖动顶部细栏、拖动右下角改变大小，调节文字字号、透明度和深浅颜色；文字背景完全透明。启用鼠标穿透后，可用 `Ctrl+Alt+X` 恢复鼠标操作。此目录提供源码和运行命令，未提供安装包或打包配置。
+悬浮层可拖动顶部细栏、拖动右下角改变大小，调节文字字号、透明度和深浅颜色；文字背景完全透明。启用鼠标穿透后，可用 `Ctrl+Alt+X` 恢复鼠标操作。安装器配置位于 `installer/`；Windows 构建流程位于 `.github/workflows/build-windows.yml`。
 
 ## 浏览器扩展（保留）
 
